@@ -11,8 +11,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-import java.util.Collections;
+import java.util.Arrays;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService implements UserDetailsService {
@@ -51,7 +53,7 @@ public class UserService implements UserDetailsService {
         // Хеширование пароля
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setActive(true);
-        user.setRoles(Collections.singleton(Role.USER));
+        user.setRoles(java.util.Collections.singleton(Role.USER));
 
         userRepo.save(user);
         return true;
@@ -59,5 +61,32 @@ public class UserService implements UserDetailsService {
 
     public boolean isUserExists(String username) {
         return userRepo.findByUsername(username) != null;
+    }
+
+    public Iterable<User> findAllUsers() {
+        return userRepo.findAll();
+    }
+
+    public void updateUser(User user, String username, Map<String, String> form) {
+        // Валидация имени пользователя
+        if (!StringUtils.hasText(username)) {
+            throw new IllegalArgumentException("Имя пользователя не может быть пустым");
+        }
+
+        user.setUsername(username);
+
+        Set<String> roles = Arrays.stream(Role.values())
+                .map(Role::name)
+                .collect(Collectors.toSet());
+
+        user.getRoles().clear();
+
+        for (String key : form.keySet()) {
+            if (roles.contains(key)) {
+                user.getRoles().add(Role.valueOf(key));
+            }
+        }
+
+        userRepo.save(user);
     }
 }

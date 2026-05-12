@@ -2,6 +2,9 @@
 
 <@c.page>
 User editor
+    <#if message??>
+        <div style="color: red;">${message}</div>
+    </#if>
     <form action="/user" method="post">
         <input type="text" name="username" value="${user.username}">
         <#list roles as role>

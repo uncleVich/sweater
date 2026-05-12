@@ -14,6 +14,9 @@
         <input type="hidden" name="_csrf" value="${_csrf.token}" />
         <button type="submit">Добавить</button>
     </form>
+    <#if message??>
+        <div style="color: red;">${message}</div>
+    </#if>
 </div>
 <div>Список сообщений</div>
 <form method="get" action="/main">
@@ -35,4 +38,18 @@
     <#else>
 No message
     </#list>
+
+<#if totalPages?? && totalPages gt 1>
+<div style="margin-top: 20px;">
+    <#if hasPrevious>
+        <a href="/main?page=${currentPage - 1}&filter=${filter?ifExists}">← Назад</a>
+    </#if>
+    
+    <span style="margin: 0 10px;">Страница ${currentPage + 1} из ${totalPages}</span>
+    
+    <#if hasNext>
+        <a href="/main?page=${currentPage + 1}&filter=${filter?ifExists}">Вперед →</a>
+    </#if>
+</div>
+</#if>
 </@c.page>
