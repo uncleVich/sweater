@@ -1,26 +1,38 @@
 ```
 # Compiled and build artifacts
 *.class
+*.o
+*.obj
+*.out
+build/
 target/
 
 # Dependencies
-.m2/
 .gradle/
-
-# Logs and temp files
-*.log
-*.tmp
-
-# Environment
+.mypy_cache/
+.pytest_cache/
+__pycache__/
+coverage/
+htmlcov/
+.nyc_output/
+node_modules/
+venv/
+.venv/
 .env
 .env.local
 *.env.*
 
-# Editors
+# Editors and IDEs
 .vscode/
 .idea/
+*.swp
+*.swo
+*.tmp
 
-# OS generated files
+# System files
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
 ```
