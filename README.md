@@ -4,10 +4,10 @@ Spring Boot learning project - a web application built with Spring Boot framewor
 
 ## Technologies Used
 
-- **Java 8**
-- **Spring Boot 2.0.2.RELEASE**
+- **Java 17**
+- **Spring Boot 3.2.0**
 - **Spring Web MVC**
-- **Spring Security**
+- **Spring Security 6** (Jakarta EE compatibility)
 - **Spring Data JPA**
 - **Apache Freemarker** (template engine)
 - **PostgreSQL** (database)
@@ -45,8 +45,8 @@ src/main/java/com/example/sweater/
 
 ## Prerequisites
 
-- JDK 1.8 or higher
-- Maven 3.x or higher
+- JDK 17 or higher
+- Maven 3.9.x or higher
 - PostgreSQL database
 
 ## Configuration
